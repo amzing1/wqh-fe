@@ -1,0 +1,23 @@
+# openssl.cnf
+[req]
+default_bits = 2048
+prompt = no
+default_md = sha256
+x509_extensions = v3_req
+distinguished_name = dn
+
+[dn]
+C = CN                  # 国家代码
+ST = Shanghai           # 省份
+L = Shanghai            # 城市
+O = FreeU               # 组织名
+OU = IT                 # 部门
+CN = aigc-test.freeuuu.com  # 域名，必须与你的服务器域名一致
+
+[v3_req]
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = aigc-test.freeuuu.com  # 主域名
+DNS.2 = *.freeuuu.com          # 可选：通配符域名
+IP.1 = 127.0.0.1               # 可选：IP 地址（如果通过 IP 访问）
